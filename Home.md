@@ -1,1 +1,3 @@
-Welcome to the CoreNLP wiki!
+Wiki pages:
+
+* [[Compilation Instructions]]
