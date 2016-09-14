@@ -1,6 +1,6 @@
 Many decoders for legacy Chinese encodings produce PUA codepoints for certain characters. Such assignments can cause problems as multiple PUA agreements exist. Since almost all of these characters have formal assignments, PUA is no longer necessary for expressing characters. For consistency, it is generally desirable to normalize such characters to actual formal values. [`ChineseUtils.normalize`](https://github.com/stanfordnlp/CoreNLP/blob/master/src/edu/stanford/nlp/trees/international/pennchinese/ChineseUtils.java) warns against PUA codepoints found in strings.
 
-This article contains a Python 3 script used for normalization.
+This article contains a Python 3 script that replaces such code points with formal ones.
 
 ```Python
 #!/usr/bin/env python3
