@@ -131,12 +131,12 @@ conv['bmp'].update(conv['gbk_bmp'])
 
 parser = argparse.ArgumentParser(description='Normalizes PUA codepoints for Chinese encodings.')
 parser.add_argument('--conv', nargs='?', type=str, default='zh',
-                    help=('Conversions to use, sorted by priority, separated by commas (","): ' +
-                          ', '.join(conv.keys())))
+                    help=('conversions to use, sorted by fallback priority, separated by commas (","): ' +
+                          ', '.join(conv.keys()) + '. Defaults to "zh".'))
 parser.add_argument('--inplace', action='store_true', default=False,
-                    help='Perform in-place conversion, don\'t use stdout.')
+                    help='perform in-place conversion, suppress stdout.')
 parser.add_argument('--isuffix', type=str, default='', nargs='?',
-                    help='Suffix for backup file in in-place mode.')
+                    help='suffix for backup file in in-place mode.')
 parser.add_argument('files', nargs='*', type=str)
 args = parser.parse_args()
 
