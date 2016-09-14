@@ -77,6 +77,7 @@ The following mapping generation depends on [hkscs-2008-big5-iso.txt](http://www
 conv['hkscs_bmp'] = {}
 conv['hkscs'] = {}
 try:
+    # http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/hkscs-2008-big5-iso.txt
     with open('hkscs-2008-big5-iso.txt') as hkscs_chart:
         import re
         for entry in hkscs_chart:
