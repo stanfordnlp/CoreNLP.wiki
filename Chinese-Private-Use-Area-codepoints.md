@@ -137,7 +137,7 @@ conv['bmp'].update(conv['gbk_bmp'])
 parser = argparse.ArgumentParser(description='Normalize PUA codepoints for'
                                              'Chinese encodings.')
 parser.add_argument('--conv', nargs='?', type=str, default='zh',
-                    help=('mappings to use, sorted by fallback priority,'
+                    help=('mappings to use, sorted by fallback priority, '
                           'separated by commas (","). Defaults to "zh". '
                           'Available mappings:' + ', '.join(conv.keys())))
 parser.add_argument('--inplace', action='store_true', default=False,
