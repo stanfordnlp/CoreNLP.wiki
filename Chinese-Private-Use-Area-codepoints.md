@@ -55,18 +55,21 @@ def big5_euda_pua(byteseq):
     H = int(byteseq[0:2], 16)
     L = int(byteseq[2:4], 16)
     if L < 0x40 or (L > 0x7e and L < 0xa1) or L == 0xff:
-        raise ValueError(byteseq) # Not valid Big5
+        raise ValueError(byteseq)  # Not valid Big5
+
+    def _big5_euda_pua_row(L):
+        return (L - 0x40) if (L < 0x80) else (L - 0x62)
 
     if H >= 0x81 and H <= 0x8D:
-        return 0xeeb8 + (157 * (H-0x81)) + ((L-0x40) if (L<0x80) else (L-0x62))
+        return 0xeeb8 + (157 * (H - 0x81)) + big5_euda_pua_row(L)
     elif H >= 0x8E and H <= 0xA0:
-        return 0xe311 + (157 * (H-0x8e)) + ((L-0x40) if (L<0x80) else (L-0x62))
+        return 0xe311 + (157 * (H - 0x8e)) + big5_euda_pua_row(L)
     elif (H >= 0xC7 or (H == 0xC6 and L >= 0xA1)) and H <= 0xC8:
-        return 0xf672 + (157 * (H-0xc6)) + ((L-0x40) if (L<0x80) else (L-0x62))
+        return 0xf672 + (157 * (H - 0xc6)) + big5_euda_pua_row(L)
     elif H >= 0xFA and H <= 0xFE:
-        return 0xe000 + (157 * (H-0xfa)) + ((L-0x40) if (L<0x80) else (L-0x62))
+        return 0xe000 + (157 * (H - 0xfa)) + big5_euda_pua_row(L)
     else:
-        return None # DummyVal
+        return None  # DummyVal
 ```
 
 The following mapping generation depends on [hkscs-2008-big5-iso.txt](http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/hkscs-2008-big5-iso.txt).
@@ -89,9 +92,9 @@ try:
                 continue
 
             if c_uni[0] == '<':
-                conv['hkscs_bmp'][big5_euda_pua(c_big5)] =''.join(
+                conv['hkscs_bmp'][big5_euda_pua(c_big5)] = ''.join(
                                 map(lambda hex: chr(int(hex, 16)),
-                                c_uni[1:-1].split(',')))
+                                    c_uni[1:-1].split(',')))
             else:
                 cp_uni = int(c_uni, 16)
                 if cp_uni < 0xFFFF:
@@ -131,20 +134,23 @@ conv['zh'].update(conv['gbk'])
 conv['bmp'] = dict(conv['hkscs_bmp'])
 conv['bmp'].update(conv['gbk_bmp'])
 
-parser = argparse.ArgumentParser(description='Normalize PUA codepoints for Chinese encodings.')
+parser = argparse.ArgumentParser(description='Normalize PUA codepoints for'
+                                             'Chinese encodings.')
 parser.add_argument('--conv', nargs='?', type=str, default='zh',
-                    help=('conversions to use, sorted by fallback priority, separated by commas (","): ' +
-                          ', '.join(conv.keys()) + '. Defaults to "zh".'))
+                    help=('mappings to use, sorted by fallback priority,'
+                          'separated by commas (","). Defaults to "zh". '
+                          'Available mappings:' + ', '.join(conv.keys())))
 parser.add_argument('--inplace', action='store_true', default=False,
-                    help='perform in-place conversion, suppress stdout.')
+                    help='perform in-place conversion, suppress stdout')
 parser.add_argument('--isuffix', type=str, default='', nargs='?',
-                    help='suffix for backup file in in-place mode.')
+                    help='suffix for backup file in in-place mode')
 parser.add_argument('files', nargs='*', type=str)
 args = parser.parse_args()
 
 realconv = {}
 for k in reversed(args.conv.split(',')):
     realconv.update(conv[k])
+
 
 def cat_conv(f):
     for ln in f:
