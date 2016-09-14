@@ -40,7 +40,8 @@ _gbk_table_bmp = ((
 ))
 _gbk_table = (('\ue816\ue817\ue818\ue831\ue83b\ue855'), ('𠂇𠂉𠃌𡗗𢦏𤇾'))
 conv['gbk_bmp'] = str.maketrans(*_gbk_table_bmp)
-conv['gbk'] = str.maketrans(_gbk_table_bmp[0] + _gbk_table[0], _gbk_table_bmp[1] + _gbk_table[1])
+conv['gbk'] = dict(conv['gbk_bmp'])
+conv['gbk'].update(str.maketrans(*_gbk_table))
 ```
 
 ## Big5-HKSCS
