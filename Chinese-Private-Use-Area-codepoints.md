@@ -54,7 +54,7 @@ def big5_euda_pua(byteseq):
     H = int(byteseq[0:2], 16)
     L = int(byteseq[2:4], 16)
     if L < 0x40 or (L > 0x7e and L < 0xa1) or L == 0xff:
-        raise ValueError(byteseq)
+        raise ValueError(byteseq) # Not valid Big5
 
     if H >= 0x81 and H <= 0x8D:
         return 0xeeb8 + (157 * (H-0x81)) + ((L-0x40) if (L<0x80) else (L-0x62))
