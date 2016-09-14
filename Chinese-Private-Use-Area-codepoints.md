@@ -114,6 +114,9 @@ GCCS is the precursor of HKSCS, which included a few characters later removed fr
 """
 conv['gccs_hkscs'] should be a str.translate dict that maps obsolete GCCS
 codepoints (as EUDA-PUA) to unified HKSCS code points (non-PUA) when available.
+
+The BMP version of the mapping should provide the PUA code point of the
+corresponding HKSCS character.
 """
 ```
 
