@@ -117,7 +117,7 @@ conv['gccs_hkscs'] should be a str.translate dict that maps obsolete GCCS
 codepoints (as EUDA-PUA) to unified HKSCS code points (non-PUA) when available.
 
 The BMP version of this mapping should provide the PUA code point of the
-corresponding HKSCS character.
+corresponding HKSCS character if the actual code point is found outside of BMP.
 """
 ```
 
