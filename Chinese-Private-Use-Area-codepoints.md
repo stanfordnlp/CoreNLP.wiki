@@ -130,7 +130,7 @@ conv['zh'].update(conv['gbk'])
 conv['bmp'] = dict(conv['hkscs_bmp'])
 conv['bmp'].update(conv['gbk_bmp'])
 
-parser = argparse.ArgumentParser(description='Normalizes PUA codepoints for Chinese encodings.')
+parser = argparse.ArgumentParser(description='Normalize PUA codepoints for Chinese encodings.')
 parser.add_argument('--conv', nargs='?', type=str, default='zh',
                     help=('conversions to use, sorted by fallback priority, separated by commas (","): ' +
                           ', '.join(conv.keys()) + '. Defaults to "zh".'))
