@@ -76,8 +76,6 @@ The following mapping generation depends on [hkscs-2008-big5-iso.txt](http://www
 # You can dump the tables out to replace this chunk of code.
 conv['hkscs_bmp'] = {}
 conv['hkscs'] = {}
-conv['hkscs_bmp'] = {}
-conv['hkscs'] = {}
 try:
     with open('hkscs-2008-big5-iso.txt') as hkscs_chart:
         import re
