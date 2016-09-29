@@ -122,7 +122,7 @@ corresponding HKSCS character if the actual code point is found outside of BMP.
 """
 ```
 
-[HKSCS-2004 Annex IV](http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/e_annex4_2004.pdf) (PDF), which contains glyphs for these GCCS code points, may be helpful for re-mapping of non-verifiable characters to Unihan.
+[HKSCS-2004 Annex IV](http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/e_annex4_2004.pdf) (PDF), which contains glyphs for these GCCS code points, may be helpful for [re-mapping of non-verifiable characters to Unihan](https://gist.github.com/Artoria2e5/63fa5747c7093238ddcc1458a7582aca).
 
 ## Wrap-up
 
