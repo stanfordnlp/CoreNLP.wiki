@@ -47,29 +47,9 @@ conv['gbk'].update(str.maketrans(*_gbk_table))
 
 The [HKSCS](https://en.wikipedia.org/wiki/Hong_Kong_Supplementary_Character_Set) extension of Big5 uses EUDC areas in Big5, which are [mapped to PUA code points](https://en.wikipedia.org/wiki/Code_page_950#Private_Use_Area_usage) by naive Big5 decoders. However, as the characters in HKSCS are well-defined, publishers of the HKSCS have provided separate mappings for the extended parts where available. PUA-free mappings are available for [2004](http://moztw.org/docs/big5/table/hkscs2004.txt) and [2008](http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/hkscs-2008-big5-iso.txt) versions of the standard.
 
-PUA ranges used for Big5 EUDC range from U+E000 to U+F848, and for Big5-HKSCS (not mapped in EUDC ranges 81 40–86 FE), the first 6 &times; 157 = 942 code points (i.e. U+E000–U+E3AE) are unused. 
+PUA ranges used for Big5 EUDC range from U+E000 to U+F848, and for Big5-HKSCS (not mapped in EUDC ranges 81 40–86 FE), the first 6 &times; 157 = 942 code points (i.e. U+E000–U+E3AE) are unused.
 
-```Python
-def big5_eudc_pua(byteseq):
-    H = int(byteseq[0:2], 16)
-    L = int(byteseq[2:4], 16)
-    if L < 0x40 or (L > 0x7e and L < 0xa1) or L == 0xff:
-        raise ValueError(byteseq)  # Not valid Big5
-
-    _eudc_row = lambda L: (L - 0x40) if (L < 0x80) else (L - 0x62)
-    if H >= 0x81 and H <= 0x8D:
-        return 0xeeb8 + (157 * (H - 0x81)) + _eudc_row(L)
-    elif H >= 0x8E and H <= 0xA0:
-        return 0xe311 + (157 * (H - 0x8e)) + _eudc_row(L)
-    elif (H >= 0xC7 or (H == 0xC6 and L >= 0xA1)) and H <= 0xC8:
-        return 0xf672 + (157 * (H - 0xc6)) + _eudc_row(L)
-    elif H >= 0xFA and H <= 0xFE:
-        return 0xe000 + (157 * (H - 0xfa)) + _eudc_row(L)
-    else:
-        return None  # DummyVal
-```
-
-The following mapping generation depends on [hkscs-2008-big5-iso.txt](http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/hkscs-2008-big5-iso.txt).
+The following mapping generation depends on [New2003cmp_2008.txt](http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/New2003cmp_2008.txt).
 
 
 ```Python
@@ -78,26 +58,32 @@ The following mapping generation depends on [hkscs-2008-big5-iso.txt](http://www
 conv['hkscs_bmp'] = {}
 conv['hkscs'] = {}
 try:
-    # http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/hkscs-2008-big5-iso.txt
-    with open('hkscs-2008-big5-iso.txt') as hkscs_chart:
+    # http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/New2003cmp_2008.txt
+    with open('New2003cmp_2008.txt') as hkscs_pua_map:
         import re
-        for entry in hkscs_chart:
-            c_big5, _, _, c_uni = entry.split()
+        start = False
+        for entry in hkscs_pua_map:
+            c_pua, c_uni, big5 = entry.split()
+            if not started:
+                if c_pua[0] == '=':
+                    started
+                continue
+
             try:
                 _ = int(c_big5, 16)
             except ValueError:
                 continue
 
             if c_uni[0] == '<':
-                conv['hkscs_bmp'][big5_eudc_pua(c_big5)] = ''.join(
+                conv['hkscs_bmp'][c_pua] = ''.join(
                                 map(lambda hex: chr(int(hex, 16)),
                                     c_uni[1:-1].split(',')))
             else:
                 cp_uni = int(c_uni, 16)
                 if cp_uni < 0xFFFF:
-                    conv['hkscs_bmp'][big5_eudc_pua(c_big5)] = cp_uni
+                    conv['hkscs_bmp'][c_pua] = cp_uni
                 else:
-                    conv['hkscs'][big5_eudc_pua(c_big5)] = cp_uni
+                    conv['hkscs'][c_pua] = cp_uni
 except:
     import traceback
     print("Failed to load HKSCS:")
